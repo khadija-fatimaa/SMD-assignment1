@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/black">
+
+    <!-- Logo -->
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/cine_fast"
+        android:layout_marginTop="17.5dp"
+        android:layout_marginStart="20dp"/>
+
+    <!-- Select Date label -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Select Date"
+        android:textSize="15sp"
+        android:textColor="@color/grey"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="30dp"/>
+
+    <!-- Today / Soon buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="10dp">
+
+        <Button
+            android:id="@+id/today_button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Today"
+            android:backgroundTint="@color/darker_gray"
+            android:textColor="@android:color/white"
+            android:layout_marginStart="20dp"/>
+
+        <Button
+            android:id="@+id/soon_button"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:text="Soon"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="20dp"
+            android:backgroundTint="@color/darker_gray"
+            android:textColor="@android:color/white"/>
+    </LinearLayout>
+
+    <!-- TabLayout for Now Showing / Coming Soon -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@color/black"
+        app:tabTextColor="@color/grey"
+        app:tabSelectedTextColor="@color/white"
+        app:tabIndicatorColor="#E50914"/>
+
+    <!-- ViewPager2 hosts NowShowingFragment and ComingSoonFragment -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+</LinearLayout>
