@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Screen4"
+    android:background="@color/black"
+    android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:background="@color/screen"
+        android:gravity="center">  <!-- <- THIS CENTERS ALL CHILDREN -->
+
+        <TextView
+            android:id="@+id/movie_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Movie Name"
+            android:textColor="@color/white"
+            android:textSize="27sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/movie_info"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hall 3  •  7:30 PM  •  16 Feb"
+            android:textColor="@android:color/white"
+            android:textSize="19sp"
+            android:textStyle="italic"/>
+    </LinearLayout>
+
+   <LinearLayout
+       android:layout_width="match_parent"
+       android:layout_height="0dp"
+       android:layout_weight="3"
+       android:background="@color/black"
+       android:gravity="center"
+       android:orientation="vertical"
+       >
+       <ImageView
+           android:layout_width="wrap_content"
+           android:layout_height="wrap_content"
+           android:src="@drawable/screen"
+           android:layout_marginTop="1dp"
+           />
+       <GridLayout
+           android:layout_width="wrap_content"
+           android:layout_height="wrap_content"
+
+           android:layout_gravity="center"
+           android:id="@+id/seat_grid"
+           android:columnCount="9"
+           android:rowCount="6"
+
+           />
+       <TextView
+           android:id="@+id/selected_count"
+           android:layout_width="wrap_content"
+           android:layout_height="wrap_content"
+           android:text="Seats Selected: 0"
+           android:textColor="@color/white"
+           android:textSize="18sp"
+           android:textStyle="bold"
+           android:layout_marginTop="20dp"
+           android:layout_gravity="center"/>
+
+
+
+   </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:padding="16dp"
+        >
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/confirm_booking_button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Confirm Booking"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:layout_marginStart="20dp"
+
+            app:cornerRadius="12dp"
+            app:backgroundTint="#E50914"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/get_snack_button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Get Snacks"
+            android:textColor="@color/black"
+            android:paddingStart="12dp"
+            android:textStyle="bold"
+            android:paddingEnd="12dp"
+            app:icon="@drawable/play"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:cornerRadius="12dp"
+
+            android:layout_marginStart="3dp"
+            app:backgroundTint="#FFFFFF"
+
+            />
+
+    </LinearLayout>
+
+</LinearLayout>

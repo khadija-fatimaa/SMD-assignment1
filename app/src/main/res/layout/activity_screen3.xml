@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/black"
+    tools:context=".Screen3">
+<ImageView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:id="@+id/CineFastLogo"
+    android:src="@drawable/cine_fast"
+    android:layout_marginTop="17.5dp"
+    android:layout_marginStart="20dp"
+    />
+ <TextView
+     android:layout_width="wrap_content"
+     android:layout_height="wrap_content"
+     android:textSize="15sp"
+     android:text="Select Date"
+     android:layout_marginStart="20dp"
+     android:layout_marginTop="30dp"
+     android:textColor="@color/grey"
+     />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="10dp">
+
+        <Button
+            android:id="@+id/today_button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Today"
+            android:backgroundTint="@color/darker_gray"
+            android:textColor="@android:color/white"
+            android:layout_marginStart="20dp"/>
+
+        <Button
+            android:id="@+id/soon_button"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginEnd="20dp"
+            android:layout_weight="1"
+            android:text="Soon"
+            android:layout_marginStart="8dp"
+            android:backgroundTint="@color/darker_gray"
+            android:textColor="@android:color/white"/>
+    </LinearLayout>
+
+
+ <TextView
+     android:layout_width="wrap_content"
+     android:layout_height="wrap_content"
+     android:text="Now Showing"
+     android:textStyle="bold"
+     android:textColor="@color/white"
+     android:textSize="25sp"
+     android:layout_marginTop="9dp"
+     android:layout_marginStart="20dp"
+     android:background="@color/black"
+     />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:padding="12dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/rounded_poster"
+        android:backgroundTint="@color/dark_gray">
+
+        <ImageView
+            android:id="@+id/movie1"
+            android:layout_width="100dp"
+            android:layout_height="150dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/movie1"
+            android:background="@drawable/rounded_poster" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+
+            android:layout_marginTop="5dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Jumanji 3"
+                android:layout_marginStart="20dp"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textSize="20sp"
+                android:layout_marginTop="11dp"
+                />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Comedy/Action . 2h 3m"
+                android:layout_marginStart="20dp"
+                android:textColor="@color/darker_gray"
+                android:textStyle="normal"
+                android:textSize="14sp"
+                android:layout_marginTop="11dp"
+                />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+               <com.google.android.material.button.MaterialButton
+                   android:id="@+id/book_seats_button"
+                   android:layout_width="0dp"
+                   android:layout_height="wrap_content"
+                   android:layout_weight="1"
+                   android:text="Book Seats"
+                   android:textColor="@android:color/white"
+                   android:textStyle="bold"
+                   android:layout_marginStart="20dp"
+                   android:layout_marginTop="11dp"
+                   app:cornerRadius="12dp"
+                   app:backgroundTint="#E50914"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/trailer_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Trailer"
+                    android:textColor="@color/white"
+                    android:paddingStart="12dp"
+                    android:textStyle="bold"
+                    android:paddingEnd="12dp"
+                    app:icon="@drawable/play"
+                    app:iconGravity="textStart"
+                    app:iconPadding="8dp"
+                    app:cornerRadius="12dp"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginStart="3dp"
+                    app:backgroundTint="#666666"
+
+                    />
+
+
+
+
+            </LinearLayout>
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+
+
+  <!--movie 2-->
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:padding="12dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/rounded_poster"
+        android:backgroundTint="@color/dark_gray">
+
+        <ImageView
+            android:id="@+id/movie2"
+            android:layout_width="100dp"
+            android:layout_height="150dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/movie2"
+            android:background="@drawable/rounded_poster" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+
+            android:layout_marginTop="5dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Inside Out"
+                android:layout_marginStart="20dp"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textSize="20sp"
+                android:layout_marginTop="11dp"
+                />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Comedy/Family . 1h 35m"
+                android:layout_marginStart="20dp"
+                android:textColor="@color/darker_gray"
+                android:textStyle="normal"
+                android:textSize="14sp"
+                android:layout_marginTop="11dp"
+                />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/book_seats_button2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Book Seats"
+                    android:textColor="@android:color/white"
+                    android:textStyle="bold"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="11dp"
+                    app:cornerRadius="12dp"
+                    app:backgroundTint="#E50914"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/trailer_button2"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Trailer"
+                    android:textColor="@color/white"
+                    android:paddingStart="12dp"
+                    android:textStyle="bold"
+                    android:paddingEnd="12dp"
+                    app:icon="@drawable/play"
+                    app:iconGravity="textStart"
+                    app:iconPadding="8dp"
+                    app:cornerRadius="12dp"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginStart="3dp"
+                    app:backgroundTint="#666666"
+
+                    />
+
+
+
+
+            </LinearLayout>
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+
+
+ <!--movie3-->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:padding="12dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/rounded_poster"
+        android:backgroundTint="@color/dark_gray">
+
+        <ImageView
+            android:id="@+id/movie3"
+            android:layout_width="100dp"
+            android:layout_height="150dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/movie3"
+            android:background="@drawable/rounded_poster" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+
+            android:layout_marginTop="5dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ice Age"
+                android:layout_marginStart="20dp"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textSize="20sp"
+                android:layout_marginTop="11dp"
+                />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Comedy/Adventure . 1h 34m"
+                android:layout_marginStart="20dp"
+                android:textColor="@color/darker_gray"
+                android:textStyle="normal"
+                android:textSize="14sp"
+                android:layout_marginTop="11dp"
+                />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/book_seats_button3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Book Seats"
+                    android:textColor="@android:color/white"
+                    android:textStyle="bold"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="11dp"
+                    app:cornerRadius="12dp"
+                    app:backgroundTint="#E50914"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/trailer_button3"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Trailer"
+                    android:textColor="@color/white"
+                    android:paddingStart="12dp"
+                    android:textStyle="bold"
+                    android:paddingEnd="12dp"
+                    app:icon="@drawable/play"
+                    app:iconGravity="textStart"
+                    app:iconPadding="8dp"
+                    app:cornerRadius="12dp"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginStart="3dp"
+                    app:backgroundTint="#666666"
+
+                    />
+
+
+
+
+            </LinearLayout>
+        </LinearLayout>
+
+
+    </LinearLayout>
+</LinearLayout>
+

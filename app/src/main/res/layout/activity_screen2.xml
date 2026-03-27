@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:background="@color/black"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Screen2">
+    <ImageView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/backid"
+    android:src="@drawable/back"
+    android:scaleType="centerCrop"
+    />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="650dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bottom_fade"/>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="25sp"
+        android:gravity="center"
+        android:layout_gravity="bottom|center"
+        android:layout_marginBottom="200dp"
+        android:textColor="@color/white"
+        android:fontFamily="sans-serif-medium"
+        android:text="Welcome! \n Feel the Magic of Movies."/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="17sp"
+        android:gravity="center"
+        android:layout_gravity="bottom|center"
+        android:layout_marginBottom="130dp"
+        android:textColor="@color/white"
+        android:fontFamily="sans-serif-light"
+        android:text="Explore showtimes, book your seats, and enjoy every premiere at top theaters." />
+
+    <Button
+        android:id="@+id/get_started_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="40dp"
+        android:backgroundTint="@color/red"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp"
+        android:text="Get Started"
+        android:textColor="@color/white"
+        android:textSize="18sp" />
+</FrameLayout>
