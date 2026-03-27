@@ -40,7 +40,7 @@ public class HomeFragment extends Fragment {
         AlertDialog.Builder b = new AlertDialog.Builder(requireContext());
         b.setTitle("Last Booking");
 
-        if (movie == null) {
+        if (movie == null || movie.trim().isEmpty()) {
             b.setMessage("No previous booking found.");
         } else {
             int seats = prefs.getInt("last_seats", 0);
