@@ -11,30 +11,18 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Ass1">
-        <activity
-            android:name=".Screen6"
-            android:exported="false" />
-        <activity
-            android:name=".Screen5"
-            android:exported="false" />
-        <activity
-            android:name=".Screen4"
-            android:exported="false" />
-        <activity
-            android:name=".Screen3"
-            android:exported="false" /> <!-- Splash Screen (Launcher) -->
-        <activity
-            android:name=".Screen1_splash"
-            android:exported="true">
+
+        <activity android:name=".Screen1_splash" android:exported="true">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-        </activity> <!-- Next Screen -->
-        <activity
-            android:name=".Screen2"
-            android:exported="false" />
-    </application>
+        </activity>
 
+        <activity android:name=".Screen2" android:exported="false"/>
+
+        <!-- MainActivity is the single-activity host for all fragments -->
+        <activity android:name=".MainActivity" android:exported="false"/>
+
+    </application>
 </manifest>

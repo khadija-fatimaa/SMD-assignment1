@@ -1,60 +1,61 @@
 package com.example.ass1;
 
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentTransaction;
+import androidx.fragment.app.*;
 
 public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.fragment_container), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
-        // Load HomeFragment when MainActivity starts (only on first creation, not rotation)
-        if (savedInstanceState == null) {
+        if (savedInstanceState == null)
             loadFragment(new HomeFragment(), false);
-        }
     }
 
-    // Central method for loading any fragment into the container
-    private void loadFragment(Fragment fragment, boolean addToBackStack) {
-        FragmentManager fm = getSupportFragmentManager();
-        FragmentTransaction transaction = fm.beginTransaction();
-        transaction.replace(R.id.fragment_container, fragment);
-        if (addToBackStack) {
-            transaction.addToBackStack(null); // allows Back button to go back
-        }
-        transaction.commit();
+    private void loadFragment(Fragment f, boolean backStack) {
+        FragmentTransaction tx = getSupportFragmentManager().beginTransaction();
+        tx.replace(R.id.fragment_container, f);
+        if (backStack) tx.addToBackStack(null);
+        tx.commit();
     }
 
-    /**
-     * Called by NowShowingFragment or ComingSoonFragment when user taps Book Seats.
-     * This is the mediator method pattern — fragments don't navigate themselves,
-     * they ask MainActivity to do it.
-     */
+    /** Called by Now/ComingSoon fragments when user taps Book Seats */
     public void openSeatSelection(Movie movie) {
-        // Pass movie data to SeatSelectionFragment via Bundle
-        SeatSelectionFragment seatFragment = new SeatSelectionFragment();
         Bundle args = new Bundle();
-        args.putString("MOVIE_NAME", movie.getName());
-        args.putString("MOVIE_GENRE", movie.getGenre());
-        seatFragment.setArguments(args);
+        args.putString("MOVIE_NAME",      movie.getName());
+        args.putString("MOVIE_GENRE",     movie.getGenre());
+        args.putString("TRAILER_URL",     movie.getTrailerUrl());
+        args.putBoolean("IS_COMING_SOON", movie.isComingSoon());
+        SeatSelectionFragment f = new SeatSelectionFragment();
+        f.setArguments(args);
+        loadFragment(f, true);
+    }
 
-        loadFragment(seatFragment, true); // true = add to back stack so back button works
+    /** Called by SeatSelectionFragment when user taps Get Snacks */
+    public void openSnacks(String movieName, int seats, double ticketPrice) {
+        Bundle args = new Bundle();
+        args.putString("MOVIE_NAME",    movieName);
+        args.putInt("SELECTED_SEATS",   seats);
+        args.putDouble("TICKET_PRICE",  ticketPrice);
+        SnacksFragment f = new SnacksFragment();
+        f.setArguments(args);
+        loadFragment(f, true);
+    }
+
+    /** Called by Seat or Snacks fragment to navigate to Ticket Summary */
+    public void openTicketSummary(String movieName, int seats, double ticketPrice,
+                                  int q0, int q1, int q2, int q3, double snackTotal) {
+        Bundle args = new Bundle();
+        args.putString("MOVIE_NAME",   movieName);
+        args.putInt("SELECTED_SEATS",  seats);
+        args.putDouble("TICKET_PRICE", ticketPrice);
+        args.putInt("QTY0", q0); args.putInt("QTY1", q1);
+        args.putInt("QTY2", q2); args.putInt("QTY3", q3);
+        args.putDouble("SNACK_TOTAL",  snackTotal);
+        TicketSummaryFragment f = new TicketSummaryFragment();
+        f.setArguments(args);
+        loadFragment(f, true);
     }
 }

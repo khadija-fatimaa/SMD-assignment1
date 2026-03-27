@@ -1,46 +1,34 @@
 package com.example.ass1;
 
 import android.os.Bundle;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
+import android.view.*;
+import androidx.annotation.*;
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
+import androidx.recyclerview.widget.*;
 import java.util.ArrayList;
 
 public class ComingSoonFragment extends Fragment {
 
-    @Nullable
-    @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
+    @Nullable @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_coming_soon, container, false);
+        RecyclerView rv = view.findViewById(R.id.recyclerViewComingSoon);
+        rv.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        RecyclerView recyclerView = view.findViewById(R.id.recyclerViewComingSoon);
-        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-
-        // Different set of movies for the Coming Soon tab
         ArrayList<Movie> movies = new ArrayList<>();
+        // isComingSoon = true → seats are disabled in SeatSelectionFragment
         movies.add(new Movie("Avatar 3", "Sci-Fi/Action · 2h 45m",
-                "https://www.youtube.com/watch?v=placeholder1", R.drawable.movie1));
+                "https://www.youtube.com/watch?v=d9MyW72ELq0", R.drawable.movie1, true));
         movies.add(new Movie("The Lion King 2", "Animation/Drama · 2h 0m",
-                "https://www.youtube.com/watch?v=placeholder2", R.drawable.movie2));
+                "https://www.youtube.com/watch?v=6ciYOf2EQU0", R.drawable.movie2, true));
         movies.add(new Movie("Fast & Furious 11", "Action/Thriller · 2h 10m",
-                "https://www.youtube.com/watch?v=placeholder3", R.drawable.movie3));
+                "https://www.youtube.com/watch?v=eoOaKN4qCKw", R.drawable.movie3, true));
 
-        MovieAdapter adapter = new MovieAdapter(movies, movie -> {
-            if (getActivity() instanceof MainActivity) {
+        rv.setAdapter(new MovieAdapter(movies, movie -> {
+            if (getActivity() instanceof MainActivity)
                 ((MainActivity) getActivity()).openSeatSelection(movie);
-            }
-        });
-
-        recyclerView.setAdapter(adapter);
+        }));
         return view;
     }
 }
