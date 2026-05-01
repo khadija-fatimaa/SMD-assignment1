@@ -5,7 +5,7 @@ public class Movie {
     private String genre;
     private String trailerUrl;
     private int posterResId;
-    private boolean isComingSoon; // NEW: controls SeatSelectionFragment behaviour
+    private boolean isComingSoon;
 
     public Movie(String name, String genre, String trailerUrl, int posterResId, boolean isComingSoon) {
         this.name = name;

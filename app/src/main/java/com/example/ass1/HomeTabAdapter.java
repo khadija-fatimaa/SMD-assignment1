@@ -21,6 +21,6 @@ public class HomeTabAdapter extends FragmentStateAdapter {
 
     @Override
     public int getItemCount() {
-        return 2; // Two tabs
+        return 2;
     }
 }

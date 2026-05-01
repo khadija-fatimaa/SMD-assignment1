@@ -27,7 +27,7 @@ public class Screen2 extends AppCompatActivity {
         Button startButton=findViewById(R.id.get_started_button);
         startButton.setOnClickListener(v -> {
             Toast.makeText(this,"Lets go!!!",Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(Screen2.this, MainActivity.class);
+            Intent intent = new Intent(Screen2.this, LoginActivity.class);
             startActivity(intent);
             finish();
         });
