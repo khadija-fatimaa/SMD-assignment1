@@ -1,0 +1,51 @@
+[
+  {
+    "name": "Avengers: Endgame",
+    "genre": "Action / Sci-Fi",
+    "trailerUrl": "https://www.youtube.com/watch?v=TcMBFSGVi1c",
+    "poster": "movie1",
+    "isComingSoon": false
+  },
+  {
+    "name": "The Dark Knight",
+    "genre": "Action / Crime",
+    "trailerUrl": "https://www.youtube.com/watch?v=EXeTwQWrcwY",
+    "poster": "movie2",
+    "isComingSoon": false
+  },
+  {
+    "name": "Inception",
+    "genre": "Sci-Fi / Thriller",
+    "trailerUrl": "https://www.youtube.com/watch?v=YoHD9XEInc0",
+    "poster": "movie3",
+    "isComingSoon": false
+  },
+  {
+    "name": "Interstellar",
+    "genre": "Sci-Fi / Drama",
+    "trailerUrl": "https://www.youtube.com/watch?v=zSWdZVtXT7E",
+    "poster": "movie4",
+    "isComingSoon": false
+  },
+  {
+    "name": "Spider-Man: No Way Home",
+    "genre": "Action / Adventure",
+    "trailerUrl": "https://www.youtube.com/watch?v=JfVOs4VSpmA",
+    "poster": "movie1",
+    "isComingSoon": true
+  },
+  {
+    "name": "Doctor Strange 2",
+    "genre": "Action / Fantasy",
+    "trailerUrl": "https://www.youtube.com/watch?v=aWzlQ2N6qqg",
+    "poster": "movie2",
+    "isComingSoon": true
+  },
+  {
+    "name": "Black Panther: Wakanda Forever",
+    "genre": "Action / Drama",
+    "trailerUrl": "https://www.youtube.com/watch?v=-Z5PQo1pBhk",
+    "poster": "movie3",
+    "isComingSoon": true
+  }
+]
