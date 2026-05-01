@@ -7,6 +7,13 @@ import android.widget.*;
 import androidx.annotation.*;
 import androidx.fragment.app.Fragment;
 import com.google.android.material.button.MaterialButton;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
 public class TicketSummaryFragment extends Fragment {
 
@@ -33,22 +40,24 @@ public class TicketSummaryFragment extends Fragment {
         int q2 = args != null ? args.getInt("QTY2",0) : 0;
         int q3 = args != null ? args.getInt("QTY3",0) : 0;
 
-        double snackTotal  = args != null ? args.getDouble("SNACK_TOTAL",0) : 0;
-        double grandTotal  = ticketPrice + snackTotal;
+        double snackTotal = args != null ? args.getDouble("SNACK_TOTAL",0) : 0;
+        double grandTotal = ticketPrice + snackTotal;
 
+        // Save to SharedPreferences (keep old feature)
         SharedPreferences.Editor ed = requireActivity()
-                .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .edit();
-
+                .getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit();
         ed.putString("last_movie", movieName);
         ed.putInt("last_seats", seats);
         ed.putLong("last_price", Double.doubleToRawLongBits(grandTotal));
         ed.apply();
 
+        // Save booking to Firebase Realtime Database
+        saveBookingToFirebase(movieName, seats, grandTotal);
+
+        // UI setup
         ((TextView) view.findViewById(R.id.tv_summary_movie)).setText(movieName);
         ((TextView) view.findViewById(R.id.tv_summary_info))
                 .setText("Hall 3  •  7:30 PM  •  16 Feb");
-
         ((TextView) view.findViewById(R.id.tv_total_amount))
                 .setText("$" + String.format("%.2f", grandTotal));
 
@@ -57,58 +66,83 @@ public class TicketSummaryFragment extends Fragment {
 
         if (seats > 0) {
             ticketsCont.addView(
-                    row(seats + " x Standard Tickets - $" + String.format("%.2f", ticketPrice))
-            );
+                    row(seats + " x Standard Tickets - $" + String.format("%.2f", ticketPrice)));
         }
 
         int[] qtys = {q0, q1, q2, q3};
-
         for (int i = 0; i < snackNames.length; i++) {
             if (qtys[i] > 0) {
                 snacksCont.addView(
                         row(snackNames[i] + " x" + qtys[i] +
-                                " - $" + String.format("%.2f", qtys[i] * snackPrices[i]))
-                );
+                                " - $" + String.format("%.2f", qtys[i] * snackPrices[i])));
             }
         }
-
         if (snackTotal > 0) {
-            snacksCont.addView(
-                    row("Snacks Total - $" + String.format("%.2f", snackTotal))
-            );
+            snacksCont.addView(row("Snacks Total - $" + String.format("%.2f", snackTotal)));
         }
 
         ((MaterialButton) view.findViewById(R.id.btn_send_ticket))
                 .setOnClickListener(v -> {
-
                     StringBuilder snackDetails = new StringBuilder();
                     for (int i = 0; i < snackNames.length; i++) {
                         if (qtys[i] > 0) {
-                            snackDetails.append(snackNames[i])
-                                    .append(" x")
-                                    .append(qtys[i])
-                                    .append("\n");
+                            snackDetails.append(snackNames[i]).append(" x").append(qtys[i]).append("\n");
                         }
                     }
-
-                    String message =
-                            "🎬 CineFAST Ticket\n\n" +
-                                    "Movie: " + movieName +
-                                    "\nSeats: " + seats +
-                                    "\n\nSnacks:\n" + snackDetails.toString() +
-                                    "\nSnacks Total: $" + String.format("%.2f", snackTotal) +
-                                    "\n----------------------" +
-                                    "\nGrand Total: $" + String.format("%.2f", grandTotal);
+                    String message = "🎬 CineFAST Ticket\n\nMovie: " + movieName +
+                            "\nSeats: " + seats +
+                            "\n\nSnacks:\n" + snackDetails +
+                            "\nSnacks Total: $" + String.format("%.2f", snackTotal) +
+                            "\n----------------------\nGrand Total: $" + String.format("%.2f", grandTotal);
 
                     Intent email = new Intent(Intent.ACTION_SEND);
                     email.setType("text/plain");
                     email.putExtra(Intent.EXTRA_SUBJECT, "Your CineFAST Ticket");
                     email.putExtra(Intent.EXTRA_TEXT, message);
-
                     startActivity(Intent.createChooser(email, "Send Ticket"));
                 });
 
         return view;
+    }
+
+    /**
+     * Saves booking to Firebase under node: bookings/{userId}/{bookingId}
+     * Required fields: User ID, Movie Name, Seats, Total Price, Date and Time
+     */
+    private void saveBookingToFirebase(String movieName, int seats, double totalPrice) {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) return; // not logged in, skip
+
+        String userId = user.getUid();
+        DatabaseReference dbRef = FirebaseDatabase.getInstance().getReference();
+
+        // Generate unique booking ID
+        String bookingId = dbRef.child("bookings").child(userId).push().getKey();
+        if (bookingId == null) return;
+
+        // Current date and time
+        String dateTime = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
+                .format(new Date());
+
+        // Build booking object
+        Booking booking = new Booking(
+                bookingId,
+                userId,
+                movieName,
+                String.valueOf(seats),
+                totalPrice,
+                dateTime,
+                "movie1" // default poster reference
+        );
+
+        // Save under bookings/{userId}/{bookingId}
+        dbRef.child("bookings").child(userId).child(bookingId)
+                .setValue(booking)
+                .addOnSuccessListener(unused ->
+                        Toast.makeText(getContext(), "Booking saved!", Toast.LENGTH_SHORT).show())
+                .addOnFailureListener(e ->
+                        Toast.makeText(getContext(), "Failed to save booking: " + e.getMessage(),
+                                Toast.LENGTH_SHORT).show());
     }
 
     private TextView row(String text) {
