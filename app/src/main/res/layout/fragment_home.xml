@@ -21,6 +21,17 @@
             android:layout_weight="1"
             android:src="@drawable/cine_fast"
             android:layout_marginStart="20dp"/>
+        <!-- Hamburger menu button -->
+        <ImageButton
+            android:id="@+id/btn_open_drawer"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="20dp"
+            android:src="@android:drawable/ic_menu_sort_by_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Open Menu"
+            android:padding="8dp"
+            app:tint="@color/white" />
 
         <!-- Last Booking icon button -->
         <ImageButton

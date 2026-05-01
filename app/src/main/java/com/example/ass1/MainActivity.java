@@ -57,7 +57,9 @@ public class MainActivity extends AppCompatActivity
             navigationView.setCheckedItem(R.id.nav_home);
         }
     }
-
+    public void openDrawer() {
+        drawerLayout.openDrawer(GravityCompat.START);
+    }
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
